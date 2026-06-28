@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergent Learning - Creator Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+    <div class="login-box">
+        <div class="logo-area">
+            <h1 class="platform-title">EMERGENT</h1>
+            <h2 class="platform-subtitle">LEARNING</h2>
+            <p class="platform-tagline">Creator Platform</p>
+        </div>
+        <div class="login-buttons">
+            <button class="btn-google" onclick="loginWithGoogle()">
+                <img src="https://www.google.com/favicon.ico" width="20"> 
+                Sign In With Google
+            </button>
+            <button class="btn-email" onclick="showEmailLogin()">
+                ✉️ Sign In With Email
+            </button>
+            <p class="signup-text">
+                New here? 
+                <a href="#" onclick="showSignup()">Create Free Account</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- PROFILE SETUP SCREEN -->
+<div id="profileSetup" class="screen hidden">
+    <div class="setup-container">
+        <h2 class="setup-title">⚡ SET UP YOUR CREATOR PROFILE</h2>
+        <div class="setup-steps">
+            <div class="step active" id="step1">
+                <h3>STEP 1 - YOUR IDENTITY</h3>
+                <input type="text" placeholder="Artist Name" class="input-field" id="artistName">
+                <input type="text" placeholder="Your Bio" class="input-field" id="userBio">
+                <select class="input-field" id="genre">
+                    <option>Select Your Genre</option>
+                    <option>Hip Hop</option>
+                    <option>R&B</option>
+                    <option>Pop</option>
+                    <option>Electronic</option>
+                    <option>Rock</option>
+                    <option>Gospel</option>
+                    <option>Jazz</option>
+                    <option>Country</option>
+                    <option>Other</option>
+                </select>
+                <div class="photo-upload">
+                    <label>📸 Profile Photo</label>
+                    <input type="file" accept="image/*" id="profilePhoto">
+                </div>
+                <button class="btn-next" onclick="nextStep(2)">NEXT →</button>
+            </div>
+
+            <div class="step hidden" id="step2">
+                <h3>STEP 2 - YOUR SOCIAL LINKS</h3>
+                <input type="text" placeholder="TikTok @handle" class="input-field" id="tiktok">
+                <input type="text" placeholder="YouTube Channel URL" class="input-field" id="youtube">
+                <input type="text" placeholder="Instagram @handle" class="input-field" id="instagram">
+                <input type="text" placeholder="SoundCloud URL" class="input-field" id="soundcloud">
+                <button class="btn-back" onclick="nextStep(1)">← BACK</button>
+                <button class="btn-next" onclick="nextStep(3)">NEXT →</button>
+            </div>
+
+            <div class="step hidden" id="step3">
+                <h3>STEP 3 - CHOOSE YOUR PLAN</h3>
+                <div class="plan-cards">
+                    <div class="plan-card free" onclick="selectPlan('free')">
+                        <h4>🆓 FREE</h4>
+                        <ul>
+                            <li>✅ 5 Track Archive</li>
+                            <li>✅ Music Generator</li>
+                            <li>✅ Lyric Forge</li>
+                            <li>✅ 2 Publish Platforms</li>
+                            <li>📢 Emergent Ad on Tracks</li>
+                            <li>❌ Custom Ads</li>
+                        </ul>
+                        <p class="price">FREE FOREVER</p>
+                    </div>
+                    <div class="plan-card paid" onclick="selectPlan('paid')">
+                        <h4>⭐ CREATOR PRO</h4>
+                        <ul>
+                            <li>✅ Unlimited Archive</li>
+                            <li>✅ All Generators</li>
+                            <li>✅ All Platforms</li>
+                            <li>✅ Custom Ads</li>
+                            <li>✅ Full Analytics</li>
+                            <li>✅ Revenue Share</li>
+                        </ul>
+                        <p class="price">$9.99/month</p>
+                    </div>
+                </div>
+                <button class="btn-back" onclick="nextStep(2)">← BACK</button>
+                <button class="btn-launch" onclick="launchDashboard()">
+                    🚀 LAUNCH MY DASHBOARD
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div id="mainDashboard" class="screen hidden">
+    
+    <!-- TOP NAV -->
+    <nav class="top-nav">
+        <div class="nav-logo">
+            <span class="logo-text">EMERGENT</span>
+            <span class="logo-sub">LEARNING</span>
+        </div>
+        <div class="nav-user">
+            <span id="welcomeUser">Welcome, Creator</span>
+            <div class="user-avatar" id="userAvatar">👤</div>
+            <button class="btn-logout" onclick="logout()">LOGOUT</button>
+        </div>
+    </nav>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-number" id="totalTracks">0</span>
+            <span class="stat-label">TRACKS</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="totalPlays">0</span>
+            <span class="stat-label">TOTAL PLAYS</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="totalPublished">0</span>
+            <span class="stat-label">PUBLISHED</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" id="totalEarnings">$0</span>
+            <span class="stat-label">EARNINGS</span>
+        </div>
+    </div>
+
+    <!-- PORTAL GRID -->
+    <div class="dashboard-content">
+        <h2 class="section-title">⚡ CREATOR PORTALS</h2>
+        
+        <div class="portal-grid">
+            
+            <!-- MUSIC GENERATOR -->
+            <div class="portal-card" onclick="openPortal('music')">
+                <div class="portal-icon">🎵</div>
+                <h3 class="portal-name">MUSIC GENERATOR</h3>
+                <p class="portal-desc">Create AI powered tracks</p>
+                <div class="portal-btn">ENTER PORTAL →</div>
+            </div>
+
+            <!-- LYRIC FORGE -->
+            <div class="portal-card" onclick="openPortal('lyrics')">
+                <div class="portal-icon">📝</div>
+                <h3 class="portal-name">LYRIC FORGE</h3>
+                <p class="portal-desc">Write and generate lyrics</p>
+                <div class="portal-btn">ENTER PORTAL →</div>
+            </div>
+
+            <!-- VISUAL STUDIO -->
+            <div class="portal-card" onclick="openPortal('visuals')">
+                <div class="portal-icon">🎨</div>
+                <h3 class="portal-name">VISUAL STUDIO</h3>
+                <p class="portal-desc">Create artwork and graphics</p>
+                <div class="portal-btn">ENTER PORTAL →</div>
+            </div>
+
+            <!-- VIDEO VAULT -->
+            <div class="portal-card" onclick="openPortal('video')">
+                <div class="portal-icon">🎬</div>
+                <h3 class="portal-name">VIDEO VAULT</h3>
+                <p class="portal-desc">Create and edit videos</p>
+                <div class="portal-btn">ENTER PORTAL →</div>
+            </div>
+
+            <!-- ARCHIVE -->
+            <div class="portal-card" onclick="openPortal('archive')">
+                <div class="portal-icon">📁</div>
+                <h3 class="portal-name">MY ARCHIVE</h3>
+                <p class="portal-desc">Your saved tracks library</p>
+                <div class="portal-btn">ENTER PORTAL →</div>
+            </div>
+
+            <!-- PUBLISH HUB -->
+            <div class="portal-card publish-card" onclick="openPortal('publish')">
+                <div class="portal-icon">📢</div>
+                <h3 class="portal-name">PUBLISH HUB</h3>
+                <p class="portal-desc">Distribute to all platforms</p>
+                <div class="portal-btn">ENTER PORTAL →</div>
+            </div>
+
+        </div>
+
+        <!-- ARCHIVE PREVIEW -->
+        <div class="archive-preview">
+            <h2 class="section-title">📁 RECENT TRACKS</h2>
+            <div class="track-list" id="trackList">
+                <div class="empty-state">
+                    <p>🎵 No tracks yet</p>
+                    <p>Go to Music Generator to create your first track!</p>
+                    <button class="btn-create" onclick="openPortal('music')">
+                        + CREATE FIRST TRACK
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- PORTAL OVERLAY -->
+<div id="portalOverlay" class="portal-overlay hidden">
+    
+    <!-- MUSIC GENERATOR PORTAL -->
+    <div id="musicPortal" class="portal-screen hidden">
+        <div class="portal-header">
+            <button class="btn-back-portal" onclick="closePortal()">← BACK</button>
+            <h2>🎵 MUSIC GENERATOR</h2>
+        </div>
+        <div class="portal-body">
+            <div class="generator-form">
+                <h3>DESCRIBE YOUR TRACK</h3>
+                <input type="text" placeholder="Track Title" class="input-field" id="trackTitle">
+                <textarea placeholder="Describe the vibe, mood, style... (e.g. upbeat hip hop track about success)" 
+                    class="input-field textarea" id="trackDescription"></textarea>
+                <select class="input-field" id="trackGenre">
+                    <option>Select Genre</option>
+                    <option>Hip Hop</option>
+                    <option>R&B</option>
+                    <option>Pop</option>
+                    <option>Electronic</option>
+                    <option>Trap</option>
+                    <option>Gospel</option>
+                </select>
+                <select class="input-field" id="trackMood">
+                    <option>Select Mood</option>
+                    <option>Energetic</option>
+                    <option>Chill</option>
+                    <option>Dark</option>
+                    <option>Uplifting</option>
+                    <option>Emotional</option>
+                </select>
+                <div class="ad-notice">
+                    📢 <strong>Ad Notice:</strong> 
+                    Emergent Learning promo will be added to end of track before publishing
+                </div>
+                <button class="btn-generate" onclick="generateTrack()">
+                    ⚡ GENERATE TRACK
+                </button>
+            </div>
+            <div class="generator-output hidden" id="generatorOutput">
+                <h3>✅ TRACK READY!</h3>
+                <div class="track-player">
+                    <div class="player-visual">🎵</div>
+                    <p id="generatedTrackName">Your Track</p>
+                    <div class="player-controls">
+                        <button>⏮</button>
+                        <button>▶️</button>
+                        <button>⏭</button>
+                    </div>
+                </div>
+                <div class="track-actions">
+                    <button class="btn-archive" onclick="archiveTrack()">
+                        📁 SAVE TO ARCHIVE
+                    </button>
+                    <button class="btn-publish-now" onclick="openPortal('publish')">
+                        📢 PUBLISH NOW
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LYRIC FORGE PORTAL -->
+    <div id="lyricsPortal" class="portal-screen hidden">
+        <div class="portal-header">
+            <button class="btn-back-portal" onclick="closePortal()">← BACK</button>
+            <h2>📝 LYRIC FORGE</h2>
+        </div>
+        <div class="portal-body">
+            <div class="generator-form">
+                <h3>FORGE YOUR LYRICS</h3>
+                <input type="text" placeholder="Song Theme or Topic" class="input-field">
+                <select class="input-field">
+                    <option>Select Style</option>
+                    <option>Rap Verse</option>
+                    <option>Hook / Chorus</option>
+                    <option>Bridge</option>
+                    <option>Full Song</option>
+                    <option>Poem</option>
+                </select>
+                <textarea placeholder="Any specific lines or ideas to include?" 
+                    class="input-field textarea"></textarea>
+                <button class="btn-generate" onclick="generateLyrics()">
+                    ⚡ FORGE LYRICS
+                </button>
+            </div>
+            <div class="lyrics-output hidden" id="lyricsOutput">
+                <h3>✅ LYRICS READY!</h3>
+                <textarea class="lyrics-result" id="lyricsResult"></textarea>
+                <button class="btn-archive">📁 SAVE LYRICS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PUBLISH HUB PORTAL -->
+    <div id="publishPortal" class="portal-screen hidden">
+        <div class="portal-header">
+            <button class="btn-back-portal" onclick="closePortal()">← BACK</button>
+            <h2>📢 PUBLISH HUB</h2>
+        </div>
+        <div class="portal-body">
+            <h3>SELECT TRACK TO PUBLISH</h3>
+            <select class="input-field" id="publishTrackSelect">
+                <option>Select from Archive</option>
+            </select>
+
+            <div class="ad-builder">
+                <h3>📢 AD SETTINGS</h3>
+                <div class="ad-current">
+                    <p>✅ Emergent Learning Ad - AUTO ADDED</p>
+                    <audio controls class="ad-preview">
+                        <source src="emergent-ad.mp3" type="audio/mp3">
+                    </audio>
+                </div>
+                <div class="ad-custom">
+                    <p>➕ Add Your Own Ad (Pro Users)</p>
+                    <input type="file" accept="audio/*" class="input-field" id="customAd">
+                    <select class="input-field" id="adPosition">
+                        <option>Ad Position</option>
+                        <option>Before Track</option>
+                        <option>After Track</option>
+                        <option>Before Emergent Ad</option>
+                        <option>After Emergent Ad</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="platform-select">
+                <h3>📱 SELECT PLATFORMS</h3>
+                <div class="platform-grid">
+                    <label class="platform-item">
+                        <input type="checkbox" id="pubSoundcloud"> 
+                        🎵 SoundCloud
+                    </label>
+                    <label class="platform-item">
+                        <input type="checkbox" id="pubYoutube"> 
+                        📺 YouTube
+                    </label>
+                    <label class="platform-item">
+                        <input type="checkbox" id="pubTiktok"> 
+                        🎵 TikTok
+                    </label>
+                    <label class="platform-item">
+                        <input type="checkbox" id="pubInstagram"> 
+                        📸 Instagram
+                    </label>
+                    <label class="platform-item">
+                        <input type="checkbox" id="pubSpotify"> 
+                        🎧 Spotify
+                    </label>
+                    <label class="platform-item">
+                        <input type="checkbox" id="pubTwitter"> 
+                        🐦 Twitter/X
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn-publish-all" onclick="publishAll()">
+                🚀 PUBLISH TO ALL SELECTED PLATFORMS
+            </button>
+        </div>
+    </div>
+
+    <!-- ARCHIVE PORTAL -->
+    <div id="archivePortal" class="portal-screen hidden">
+        <div class="portal-header">
+            <button class="btn-back-portal" onclick="closePortal()">← BACK</button>
+            <h2>📁 MY ARCHIVE</h2>
+        </div>
+        <div class="portal-body">
+            <div class="archive-grid" id="archiveGrid">
+                <div class="empty-state">
+                    <p>📁 Your archive is empty</p>
+                    <p>Create tracks and save them here!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
